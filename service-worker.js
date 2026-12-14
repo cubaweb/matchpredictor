@@ -1,4 +1,4 @@
-const CACHE_NAME = 'match-predictor-v12';
+const CACHE_NAME = 'match-predictor-v13';
 const ASSETS = [
   './',
   './index.html',
