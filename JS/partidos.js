@@ -1148,10 +1148,12 @@ async function confirmarResultado() {
 
 /* ------------------------------------------------------------
    7. IMÁGENES DE EQUIPOS
-   El admin elige una foto; se reduce a 128×128 (se ve completa, sin recortar)
+   El admin elige una foto; se reduce a 256×256 (se ve completa, sin recortar)
    y se guarda como texto en la tabla `partidos`, sin servicios extra.
+   256 px se ve nítido en pantallas de alta densidad con el logo a 64–88 px;
+   con 128 px se veía borroso al agrandar el contenedor.
    ------------------------------------------------------------ */
-function reducirImagen(archivo, lado = 128) {
+function reducirImagen(archivo, lado = 256) {
     return new Promise((resolve, reject) => {
         if (!archivo || !String(archivo.type).startsWith('image/')) {
             reject(new Error('El archivo no es una imagen.'));
@@ -1164,6 +1166,8 @@ function reducirImagen(archivo, lado = 128) {
             const lienzo = document.createElement('canvas');
             lienzo.width = lienzo.height = lado;
             const ctx = lienzo.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
             const escala = Math.min(lado / img.naturalWidth, lado / img.naturalHeight);
             const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
             ctx.drawImage(img, (lado - w) / 2, (lado - h) / 2, w, h);
@@ -1201,3 +1205,4 @@ function configurarSubidaDeImagenes() {
         });
     });
 }
+
